@@ -1,0 +1,102 @@
+for add to cart button
+we move to ShopContext and write this after export
+const getDefaultCart = ()=>{;
+let cart = {};
+for (let index = 0; index <all_product.length+1; index++)
+{
+  cart[index] = 0;
+}
+return cart;
+}
+const ShopContextProvider = (props) => {
+const [cartItems , setCartItems] = useState(getDefaultCart())
+//for increase items
+const addtoCart = (itemId)=>{
+  setCartItems ((prev)=>({
+    ...prev,[itemId]:prev[itemId]+1}))
+};
+for decrease it
+const removetoCart = (itemId)=>{
+  setCartItems ((prev)=>({
+    ...prev,[itemId]:prev[itemId]-1}))
+};
+const contextValue = { all_product , cartItems , addtoCart , removetoCart };
+then call this functions into porductdisplay
+then 
+<button onclick = {()=>{
+            addtoCart(product.id)}}
+            className="mt-6 px-6 py-3 bg-black text-white rounded-lg hover:bg-gray-900 transition">
+            Add to Cart
+          </button>
+           if (!product) return null;
+const {addtoCart}= useContext(ShopContext);
+then make to cart.jsx 
+import { useContext } from "react";
+import { ShopContext } from "../../Context/ShopContext";
+import remove_icon from "../Assets/cart_cross_icon.png";
+
+const CartItems = () => {
+  const { all_product, cartItems, removetoCart } = useContext(ShopContext);
+
+  return (
+    <div className="max-w-[1100px] mx-auto px-4 sm:px-6 mt-10">
+
+      {/* Header */}
+      <div className="grid grid-cols-6 font-medium text-sm text-gray-600 py-3 border-b">
+        <p>Product</p>
+        <p>Title</p>
+        <p>Price</p>
+        <p>Qty</p>
+        <p>Total</p>
+        <p>Remove</p>
+      </div>
+
+      {/* Items */}
+      {all_product.map((e) => {
+        if (cartItems[e.id] > 0) {
+          return (
+            <div
+              key={e.id}
+              className="grid grid-cols-6 items-center py-4 border-b text-sm"
+            >
+
+              {/* Image */}
+              <img src={e.image} alt="" className="w-12 h-12 object-cover" />
+
+              {/* Name */}
+              <p className="truncate">{e.name}</p>
+
+              {/* Price */}
+              <p>${e.new_price}</p>
+
+              {/* Qty */}
+              <button className="px-3 py-1 border rounded-md">
+                {cartItems[e.id]}
+              </button>
+
+              {/* Total */}
+              <p className="font-medium">
+                ${e.new_price * cartItems[e.id]}
+              </p>
+
+              {/* Remove */}
+              <img
+                src={remove_icon}
+                alt=""
+                onClick={() => removetoCart(e.id)}
+                className="w-5 cursor-pointer hover:scale-110 transition"
+              />
+
+            </div>
+          );
+        }
+        return null;
+      })}
+
+    </div>
+  );
+};
+
+export default CartItems;
+components and add it into cart page
+
